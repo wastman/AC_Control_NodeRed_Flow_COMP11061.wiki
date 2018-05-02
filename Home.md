@@ -228,7 +228,7 @@ Sending to [MCU-Node](https://github.com/wastman/AC_Control_Arduino_COMP11061/wi
 | AcControl/Mode  | Setting AC Mode: "1"=Auto, "2"=HEAT, "3"=COOL, "4"=OFF|
 
 ## RFID function Node
-In order to remember all entrances (RFID IDs red by entering the equipment room) we are using a function node and add following java-script code:
+In order to remember all entrances (RFID IDs red by entering the equipment room) we are using a function node. We can use the context function build in Node-RED to remember all past entrance. A string will be passed to a template node. In a template node we can use html formatting. The following java-script code gets added to a function node:
 ```javascript
 var listRFID=context.get('listRFID') || "<hr>";
 var timeRFIDscan= Date();
