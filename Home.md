@@ -207,7 +207,22 @@ We are now set up to import the complete flow. Download the files of this projec
 <br>
 Debloy the flow in Node-RED and you are ready to check the dashboard under `http://192.168.178.233:1880/ui`or `http://accontrol:1880/ui`. Don`t forget to switch on your [MCU-Node](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki).
 
+## MQTT topic overview
+Receiving from [MCU-Node](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki):
 
+| MQTT topic  | Description |
+| ------------- | ------------- |
+| AcControl/Status/TempratureGreenhouse  | Returns greenhouse temperature  |
+| AcControl/Status/HumidityGreenhouse  | Returns greenhouse humidity  |
+| AcControl/Status/TempratureEquipmentroom  | Returns equipment room temperature  |
+| AcControl/Status/Heat  | Returns "ON" or "OFF" of AC heating  |
+| AcControl/Status/Cool  | Returns "ON" or "OFF" of AC cooling  |
+| AcControl/Status/Mode  | Returns "AUTO","COOL","HEAT","OFF"  |
+| AcControl/Status/Sensor  | Returns "ERROR","ONLINE"  |
+| AcControl/Status/RFID  | Returns ID if RFID card is red  |
 
-  
+Sending to [MCU-Node](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki):
 
+| MQTT topic  | Description |
+| ------------- | ------------- |
+| AcControl/Mode  | Setting AC Mode: "1"=Auto, "2"=HEAT, "3"=COOL, "4"=OFF|
