@@ -205,6 +205,9 @@ We are now set up to import the complete flow. Download the files of this projec
 ![Image](http://www.kreuzer-landshut.de/rasp38)
 <br>
 <br>
+![Image](http://www.kreuzer-landshut.de/rasp39)
+<br>
+<br>
 Debloy the flow in Node-RED and you are ready to check the dashboard under `http://192.168.178.233:1880/ui`or `http://accontrol:1880/ui`. Don`t forget to switch on your [MCU-Node](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki).
 
 ## MQTT topic overview
