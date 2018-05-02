@@ -103,12 +103,13 @@ Now we add the MQTT server. We do this by entering the following in the terminal
 <br>
 <br>
 We need to confirm by entering "Y". Now we can access MQTT compatible MCU-nodes by using Node-RED on the raspberry.
+
 ## Connecting to a Wifi
 In order to access the LAN later via Wifi we will connect now the raspberry with the in-build Wlan module to the wireless local area network (Wlan) by entering:
 ```
 # sudo raspi-config
 ```
-![Image](http://www.kreuzer-landshut.de/rasp9)
+![Image](http://www.kreuzer-landshut.de/rasp13)
 <br>
 <br>
 You can now use the setup to add your Wlan (Password and SSID needed). Alternative, since we use the Desktop version of the OS you can use the Desktop interface to add a connection (right upper corner).
