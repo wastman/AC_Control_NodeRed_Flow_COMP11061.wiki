@@ -226,3 +226,14 @@ Sending to [MCU-Node](https://github.com/wastman/AC_Control_Arduino_COMP11061/wi
 | MQTT topic  | Description |
 | ------------- | ------------- |
 | AcControl/Mode  | Setting AC Mode: "1"=Auto, "2"=HEAT, "3"=COOL, "4"=OFF|
+
+## RFID function Node
+In order to remember all entrances (RFID IDs red by entering the equipment room) we are using a function node and add following java-script code:
+```javascript
+var listRFID=context.get('listRFID') || "<hr>";
+var timeRFIDscan= Date();
+timeRFIDscan=timeRFIDscan.toLocaleString();
+msg.payload ="<hr>" + "RFID#:" + msg.payload + "<br>" + timeRFIDscan + listRFID; 
+context.set('listRFID', msg.payload);
+return msg;
+```
