@@ -131,21 +131,21 @@ In order to access the LAN later via Wifi, we will now connect the Raspberry wit
 <br>
 You can now use the setup to add your Wlan (Password and SSID needed). Alternatively, since we use the desktop version of the OS you can use the desktop interface to add a connection (upper right corner).
 ## Setting up static IP
-In order to access the Node-RED front end and raspberry always under the same IP in the network we will set up a static IP for the Wlan (not for the Ethernet, since we want to keep this for "emergency" access). Check out your IP settings by accessing the control interface of your router. For fritz box e.g.: http://fritz.box. Browse to your Network settings and you will find a similar view like this (sorry for German languages but since this is not a international router version there is no possibility to set the language to English, anyhow this will not lead to not be able to explain the important subject):
+In order to access the Node-RED front end and Raspberry always under the same IP in the network we will set up a static IP for the Wlan (not for the Ethernet, since we want to keep this for "emergency" access). Check out your IP settings by accessing the control interface of your router. For fritz box e.g.: http://fritz.box. Browse to your network settings and you will find a similar view like this (sorry for the German language but since this is not an international router version there is no possibility to set the language to English. Anyhow, this will not prevent us from understanding this important subject):
 <br>
 <br>
 ![Image](http://www.kreuzer-landshut.de/rasp34)
 <br>
 <br>
-We can see from the picture that the DHCP server only applies IP automatically in the range from 192.168.178.20 to 192.168.178.200. We could also change this range but we do not need to. Therefor our static IP for the raspberry must be between 192.168.178.2 to 192.168.178.19 or between 192.168.178.201 to 192.168.178.254.<br>
-For our Project we will choose 192.168.178.233 - just because I like the number 233 the most under the available range. We need to change the `dhcpcd.config`, just open it by:
+We can see from the picture that the DHCP server only applies IP automatically in the range from 192.168.178.20 to 192.168.178.200. We could also change this range but we do not need to. Therefore, our static IP for the Raspberry must be between 192.168.178.2 and 192.168.178.19, or between 192.168.178.201 and 192.168.178.254.<br>
+For our project we will choose 192.168.178.233 - just because I like the number 233 the most from the available range. We need to change the `dhcpcd.config`. Just open it by:
 ```
 # sudo nano /etc/dhcpcd.config
 ```
 ![Image](http://www.kreuzer-landshut.de/rasp36)
 <br>
 <br>
-At the end of the file add the follwoing:
+At the end of the file add the following:
 ```
 interface  wlan0
 static ip_address=192.168.178.233/24
@@ -159,29 +159,29 @@ Save the new version of the file by ctrl+O and exit by ctrl+X. Now we need to re
  ```
 # sudo reboot
 ```
-We can now access the the raspberry from any PC within the Wlan by `192.168.178.233`; Node-RED in a internet browser by `http://192.168.178.233:1880` and the dashboard by `http://192.168.178.233:1880/ui`.
+We can now access the Raspberry from any PC within the Wlan by `192.168.178.233`; Node-RED in a internet browser by `http://192.168.178.233:1880` and the dashboard by `http://192.168.178.233:1880/ui`.
 ## Changing hostname
-We know change the hostname of the raspberry form `raspberrypi` to `accontrol`. Than we can also access the e.g. the dashboard by `http://acccontrol:1880/ui`. This is a nice option to avoid to always remember the IP address and for easier communication between people. However while Linux and Mac is prepared for resolving hostnames in a LAN/WLan, Windows isn`t. A easy possibility to add the functionality is to e.g. install iTunes von Apple which will add the functionality
+We now change the hostname of the Raspberry from `raspberrypi` to `accontrol`. Then, we can also access e.g. the dashboard by `http://acccontrol:1880/ui`. This is a nice option to avoid having to always remember the IP address and for easier communication between people. However, while Linux and Mac are prepared for resolving hostnames in a LAN/WLan, Windows is not. An easy possibility to add the functionality is to e.g. install iTunes of Apple, which will add the functionality.
 <br>
-to change the hostname enter in the terminal:
+To change the hostname enter in the terminal:
  ```
 # sudo raspi-config
 ```
-Than go on like shown in the screenshots:
+Then go on like shown in the screenshots:
 <br>
 ![Image](http://www.kreuzer-landshut.de/rasp13)
 ![Image](http://www.kreuzer-landshut.de/rasp14)
 ![Image](http://www.kreuzer-landshut.de/rasp15)
 ## Node-RED User login
-We now add a user login for the Node-RED interface. First we need to install node-red-admin:
+We now add a user login for the Node-RED interface. First, we need to install node-red-admin:
 ```
 # sudo npm install -g node-red-admin
 ```
-Now we need to create a key of our password for the user. Chose any password you want to use later. Enter the following:
+Now we need to create a key of our password for the user. Choose any password you want to use later. Enter the following:
 ```
 # node-red-admin hash-pw
 ```
-After enter you will be ask to enter a password:
+After enter you will be asked to enter a password:
 <br>
 <br>
 ![Image](http://www.kreuzer-landshut.de/rasp23)
@@ -194,9 +194,9 @@ Copy the key under the "Password", we will need it for the upcoming steps:
 ![Image](http://www.kreuzer-landshut.de/rasp26)
 <br>
 <br>
-Un-comment the `adminAuth` section like shown in the picture. Copy the password key from the previous step in "" after the `password: `. Insert a username for the user. Save the file with ctrl+O and exit with ctrl+X. Now you will have to login to change your flows and therefore they are protected against unauthorized user.
-## Importing Flow for Ac Control
-We are now set up to import the complete flow. Download the files of this project and copy the complete text in the file `Node_Red_Flow_Accontrol.txt`. Got to `http://192.168.178.233:1880`or `http://accontrol:1880` and login with your user name and password. Go to import flows and paste the content of the text file into the import field. 
+Un-comment the `adminAuth` section like shown in the picture. Copy the password key from the previous step in "" after the `password: `. Insert a username for the user. Save the file with ctrl+O and exit with ctrl+X. Now you will have to log in to change your flows and therefore they are protected against unauthorized users.
+## Importing flow for AC control
+We are now set up to import the complete flow. Download the files of this project and copy the complete text in the file `Node_Red_Flow_Accontrol.txt`. Go to `http://192.168.178.233:1880`or `http://accontrol:1880` and log in with your user name and password. Go to import flows and paste the content of the text file into the import field. 
 <br>
 <br>
 ![Image](http://www.kreuzer-landshut.de/rasp37)
