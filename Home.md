@@ -166,6 +166,7 @@ Now we need to create a key of our password for the user. Chose any password you
 ```
 After enter you will be ask to enter a password:
 <br>
+<br>
 ![Image](http://www.kreuzer-landshut.de/rasp23)
 <br>
 <br>
@@ -175,7 +176,21 @@ Copy the key under the "Password", we will need it for the upcoming steps:
 ```
 ![Image](http://www.kreuzer-landshut.de/rasp26)
 <br>
+<br>
 Un-comment the `adminAuth` section like shown in the picture. Copy the password key from the previous step in "" after the `password: `. Insert a username for the user. Save the file with ctrl+O and exit with ctrl+X. Now you will have to login to change your flows and therefore they are protected against unauthorized user.
+## Importing Flow for Ac Control
+We are now set up to import the complete flow. Download the files of this project and copy the complete text in the file `Node_Red_Flow_Accontrol.txt`. Got to `http://192.168.178.233:1880`or `http://accontrol:1880` and login with your user name and password. Go to import flows and paste the content of the text file into the import field. 
+<br>
+<br>
+![Image](http://www.kreuzer-landshut.de/rasp37)
+<br>
+<br>
+![Image](http://www.kreuzer-landshut.de/rasp38)
+<br>
+<br>
+Debloy the flow in Node-RED and you are ready to check the dashboard under `http://192.168.178.233:1880/ui`or `http://accontrol:1880/ui`. Don`t forget to switch on your [MCU-Node](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki).
+
+
 
   
 
