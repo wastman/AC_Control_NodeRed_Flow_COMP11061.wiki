@@ -23,9 +23,9 @@ Video part 2: <br>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=o497eGAGmxk" target="_blank"><img src="http://img.youtube.com/vi/o497eGAGmxk/0.jpg" 
 alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
 
-## Node-RED and MQTT Server
+## Node-RED and MQTT server
 
-For interfacing the AC control we will install a Node-RED system with MQTT Server on a Raspberry Pi 3B. In the following we will do this step by step. We will choose a Raspberry Pi, Version 3B. This is one of the latest models with sufficient performance and a build in Wifi module compared to earlier versions.
+For interfacing the AC control we will install a Node-RED system with MQTT server on a Raspberry Pi 3B. In the following we will do this step by step. We will choose a Raspberry Pi, Version 3B. This is one of the latest models with sufficient performance and a built-in Wifi module compared to earlier versions.
 
 ## Installation Raspbian OS on Raspberry Pi 3B
 
