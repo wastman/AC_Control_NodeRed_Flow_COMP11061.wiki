@@ -97,13 +97,6 @@ Now we add the MQTT server. We do this by entering the following in the terminal
 # sudo apt-get update
 # sudo apt-get install mosquitto mosquitto-clients
 ```
-
-<br>
-<br>
-![Image](http://www.kreuzer-landshut.de/rasp9.png)
-<br>
-<br>
-
 We need to confirm by entering "Y". Now we can access MQTT compatible MCU-nodes by using Node-RED on the raspberry.
 ## Connecting to a Wifi
 In order to access the LAN later via Wifi we will connect now the raspberry with the in-build Wlan module to the wireless local area network (Wlan) by entering:
