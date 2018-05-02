@@ -1,0 +1,114 @@
+
+
+## Node-RED and MQTT Server
+
+For interfacing the AC control we will install a Node-RED system with MQTT Server on a Raspberry Pi 3B. In the following we will do this step by step. We will choose a Raspberry Pi, Version 3B. This is one of the latest models with sufficient performance and a build in Wifi module compared to earlier versions.
+
+## Installation Raspbian OS on Raspberry Pi 3B
+
+First we need to prepare the image for the sd-card which gets inserted in the Raspberry Pi later. First we download the RASPBIAN OS from here: [https://www.raspberrypi.org/downloads/raspbian/](https://www.raspberrypi.org/downloads/raspbian/)
+<br> 
+We can choose between a version with desktop and one with only command line. We can use both versions, I would recommend the version with Desktop since sd-cards with 8GB and more became quite cheap. Also the 3B model has enough power. However the light version is also totally fine, the desktop version gives less experience user more options. A sd-card with minimum 8GB and class 10 is recommended. 
+<br>
+Download: [RASPBIAN (Desktop) April 2018](https://downloads.raspberrypi.org/raspbian_latest)
+<br>
+<br>
+We need to unzip the .zip file. We have now an image which we need to transfer to the sd-card. For this step we need to install Win32 Disk Imager on Windows (if you use Mac or Linus - guides for [Linux](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md) and [Mac](https://www.raspberrypi.org/documentation/installation/installing-images/mac.md) users).
+<br>Download: [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/)
+<br>
+<br>
+After installing Win32 Disk Imager open the image file which was in the .zip file. As device choose the sd-card. Start the process:
+<br>
+<br>
+![Image](http://www.kreuzer-landshut.de/rasp28)
+<br>
+<br>
+After the the process has finished you will be asked to format the device. ! Press: Cancel ! Otherwise the installation will not work and you have to repeat the step.
+<br>
+<br>
+![Image](http://www.kreuzer-landshut.de/rasp30)
+<br>
+<br>
+Now you can connect the Raspberry to a Monitor via HDMI. You also need to plug in a keyboard and a mouse. Alternative you can just connect the Raspberry via a network cable with your local network and check out the IP address of the raspberry in you routers set up. To control your Raspberry via a network you need to access it by SSH. [HowTo](https://www.howtogeek.com/336775/how-to-enable-and-use-windows-10s-built-in-ssh-commands/)
+For this wiki we will concentrate on the set up using a separate monitor, mouse and keyboard. 
+## Setting up Node-RED
+to start Node-RED we need to open a terminal and enter:
+```
+# node-red-start
+```
+We will see now the following information:
+<br>
+<br>
+![Image](http://www.kreuzer-landshut.de/rasp1)
+<br>
+<br>
+We want that Node-RED automatically starts after a reboot. We can do this by entering in the terminal:
+```
+# sudo systemctl enable nodered.service
+```
+By opening a browser we should be able now to access the interface of Node-RED by entering http://localhost:1880
+<br>
+<br>
+On the RASPBIAN OS Node-Red is pre-installed. If you are using a different OS you can install Node-RED by:
+```
+# sudo apt-get update
+# sudo apt-get upgrade
+# sudo apt-get install nodered
+```
+If you want to update Node-RED, using the following script is the best solution:
+```
+# bash <(curl -sL https://raw.githubusercontent.com/node-red/raspbian-deb-package/master/resources/update-nodejs-and-nodered)
+```
+More information: [Here](https://nodered.org/docs/hardware/raspberrypi)
+## Installing Node Package Manager
+We will use dashboards later. In order to add this feature to Node-RED we need to install Node Package Manager by entering the following in the terminal:
+```
+# sudo apt-get install npm
+# sudo npm i -g npm@2.x
+```
+It is good practices to perform the following update before:
+ ```
+# sudo apt-get update
+# sudo apt-get upgrade
+```
+## Adding Node-RED dashboard nodes
+To be able to use the dashboard we need to install the functionality. First open up Node-RED by entering http://localhost:1880 in a browser on your raspberry. Klick on the three lines on the top right and navigate to "Manage palette":
+<br>
+<br>
+![Image](http://www.kreuzer-landshut.de/rasp31)
+<br>
+<br>
+Search for "Dashboard" and click on install:
+<br>
+<br>
+![Image](http://www.kreuzer-landshut.de/rasp32)
+<br>
+<br>
+Confirm installation:
+<br>
+<br>
+![Image](http://www.kreuzer-landshut.de/rasp33)
+<br>
+<br>
+We can now access the dashboard by entering http://localhost:1880/ui in a browser of the raspberry.
+## Adding MQTT
+Now we add the MQTT server. We do this by entering the following in the terminal:
+```
+# sudo apt-get update
+# sudo apt-get install mosquitto mosquitto-clients
+```
+<br>
+<br>
+![Image](http://www.kreuzer-landshut.de/rasp9)
+<br>
+<br>
+We need to confirm by entering "Y". Now we can access MQTT compatible MCU-nodes by using Node-RED on the raspberry.
+## Connecting to a Wifi
+In order to access the LAN later via Wifi we will connect now the raspberry with the in-build Wlan module to the wireless local area network (Wlan) by entering:
+```
+# sudo raspi-config
+```
+![Image](http://www.kreuzer-landshut.de/rasp9)
+<br>
+<br>
+You can now use the setup to add your Wlan (Password and SSID needed). Alternative, since we use the Desktop version of the OS you can use the Desktop interface to add a connection (right upper corner).
