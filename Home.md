@@ -142,4 +142,40 @@ Save the new version of the file by ctrl+O and exit by ctrl+X. Now we need to re
  ```
 # sudo reboot
 ```
-We can now access the the raspberry from any PC within the Wlan by 192.168.178.233; Node-RED in a internet browser by http://192.168.178.233:1880 and the dashboard by http://192.168.178.233:1880/ui
+We can now access the the raspberry from any PC within the Wlan by `192.168.178.233`; Node-RED in a internet browser by `http://192.168.178.233:1880` and the dashboard by `http://192.168.178.233:1880/ui`.
+## Changing hostname
+We know change the hostname of the raspberry form `raspberrypi` to `accontrol`. Than we can also access the e.g. the dashboard by `http://acccontrol:1880/ui`. This is a nice option to avoid to always remember the IP address and for easier communication between people. However while Linux and Mac is prepared for resolving hostnames in a LAN/WLan, Windows isn`t. A easy possibility to add the functionality is to e.g. install iTunes von Apple which will add the functionality
+<br>
+to change the hostname enter in the terminal:
+ ```
+# sudo raspi-config
+```
+Than go on like shown in the screenshots:
+<br>
+![Image](http://www.kreuzer-landshut.de/rasp13)
+![Image](http://www.kreuzer-landshut.de/rasp14)
+![Image](http://www.kreuzer-landshut.de/rasp15)
+## Node-RED User login
+We now add a user login for the Node-RED interface. First we need to install node-red-admin:
+```
+# sudo npm install -g node-red-admin
+```
+Now we need to create a key of our password for the user. Chose any password you want to use later. Enter the following:
+```
+# node-red-admin hash-pw
+```
+After enter you will be ask to enter a password:
+<br>
+![Image](http://www.kreuzer-landshut.de/rasp23)
+<br>
+<br>
+Copy the key under the "Password", we will need it for the upcoming steps:
+```
+# sudo nano ~/.node-red/settings.js
+```
+![Image](http://www.kreuzer-landshut.de/rasp26)
+<br>
+Un-comment the `adminAuth` section like shown in the picture. Copy the password key from the previous step in "" after the `password: `. Insert a username for the user. Save the file with ctrl+O and exit with ctrl+X. Now you will have to login to change your flows and therefore they are protected against unauthorized user.
+
+  
+
