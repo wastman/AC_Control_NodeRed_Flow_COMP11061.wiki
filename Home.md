@@ -113,3 +113,33 @@ In order to access the LAN later via Wifi we will connect now the raspberry with
 <br>
 <br>
 You can now use the setup to add your Wlan (Password and SSID needed). Alternative, since we use the Desktop version of the OS you can use the Desktop interface to add a connection (right upper corner).
+## Setting up static IP
+In order to access the Node-RED front end and raspberry always under the same IP in the network we will set up a static IP for the Wlan (not for the Ethernet, since we want to keep this for "emergency" access). Check out your IP settings by accessing the control interface of your router. For fritz box e.g.: http://fritz.box. Browse to your Network settings and you will find a similar view like this (sorry for German languages but since this is not a international router version there is no possibility to set the language to English, anyhow this will not lead to not be able to explain the important subject):
+<br>
+<br>
+![Image](http://www.kreuzer-landshut.de/rasp34)
+<br>
+<br>
+We can see from the picture that the DHCP server only applies IP automatically in the range from 192.168.178.20 to 192.168.178.200. We could also change this range but we do not need to. Therefor our static IP for the raspberry must be between 192.168.178.2 to 192.168.178.19 or between 192.168.178.201 to 192.168.178.254.<br>
+For our Project we will choose 192.168.178.233 - just because I like the number 233 the most under the available range. We need to change the `dhcpcd.config`, just open it by:
+```
+# sudo nano /etc/dhcpcd.config
+```
+![Image](http://www.kreuzer-landshut.de/rasp36)
+<br>
+<br>
+At the end of the file add the follwoing:
+```
+interface  wlan0
+static ip_address=192.168.178.233/24
+static routers=192.168.178.1
+static domain_name_servers=192.168.178.1
+```
+![Image](http://www.kreuzer-landshut.de/rasp35)
+<br>
+<br>
+Save the new version of the file by ctrl+O and exit by ctrl+X. Now we need to restart the system by:
+ ```
+# sudo reboot
+```
+We can now access the the raspberry from any PC within the Wlan by 192.168.178.233; Node-RED in a internet browser by http://192.168.178.233:1880 and the dashboard by http://192.168.178.233:1880/ui
