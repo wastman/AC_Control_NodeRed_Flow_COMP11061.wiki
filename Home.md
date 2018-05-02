@@ -137,7 +137,7 @@ In order to access the Node-RED front end and Raspberry always under the same IP
 ![Image](http://www.kreuzer-landshut.de/rasp34)
 <br>
 <br>
-We can see from the picture that the DHCP server only applies IP automatically in the range from 192.168.178.20 to 192.168.178.200. We could also change this range but we do not need to. Therefore, our static IP for the Raspberry must be between 192.168.178.2 and 192.168.178.19, or between 192.168.178.201 and 192.168.178.254.<br>
+We can see from the picture that the DHCP server only assigns IP automatically in the range from 192.168.178.20 to 192.168.178.200. We could also change this range but we do not need to. Therefore, our static IP for the Raspberry must be between 192.168.178.2 and 192.168.178.19, or between 192.168.178.201 and 192.168.178.254.<br>
 For our project we will choose 192.168.178.233 - just because I like the number 233 the most from the available range. We need to change the `dhcpcd.config`. Just open it by:
 ```
 # sudo nano /etc/dhcpcd.config
@@ -208,7 +208,7 @@ We are now set up to import the complete flow. Download the files of this projec
 ![Image](http://www.kreuzer-landshut.de/rasp39)
 <br>
 <br>
-Debloy the flow in Node-RED and you are ready to check the dashboard under `http://192.168.178.233:1880/ui`or `http://accontrol:1880/ui`. Don`t forget to switch on your [MCU-Node](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki).
+Deploy the flow in Node-RED and you are ready to check the dashboard under `http://192.168.178.233:1880/ui`or `http://accontrol:1880/ui`. Don`t forget to switch on your [MCU-Node](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki).
 
 ## MQTT topic overview
 Receiving from [MCU-Node](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki):
@@ -230,7 +230,7 @@ Sending to [MCU-Node](https://github.com/wastman/AC_Control_Arduino_COMP11061/wi
 | ------------- | ------------- |
 | AcControl/Mode  | Setting AC Mode: "1"=Auto, "2"=HEAT, "3"=COOL, "4"=OFF|
 
-## RFID function Node
+## RFID function node
 In order to remember all entrances (RFID IDs red by entering the equipment room) we are using a function node. We can use the context function build in Node-RED to remember all past entrance. A string will be passed to a template node. In a template node we can use html formatting. The following java-script code gets added to a function node:
 ```javascript
 var listRFID=context.get('listRFID') || "<hr>";
